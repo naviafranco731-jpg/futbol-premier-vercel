@@ -55,14 +55,8 @@ nav.scrolled{backdrop-filter:blur(10px);box-shadow:0 5px 30px rgba(0, 0, 0, .5);
 .cantidad-control span{font-size:.9rem;font-weight:bold;min-width:18px;text-align:center;}
 .eliminar-item{background:none;border:none;color:var(--text3);width:24px;height:24px;border-radius:6px;cursor:pointer;}
 .eliminar-item:hover{background:var(--accent-dark);color:var(--text);}
-.cupon-box{display:flex;gap:7px;margin:11px 0 5px;}
-.cupon-box input{flex:1;padding:8px 11px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:.85rem;}
-.cupon-box input:focus{outline:none;border-color:var(--accent);}
-.cupon-box button{padding:8px 11px;border:none;border-radius:9px;background:var(--accent);color:var(--bg);font-weight:bold;cursor:pointer;font-size:.8rem;}
-.descuento-aviso{font-size:.8rem;color:var(--accent);margin-bottom:7px;}
 .carrito-footer{margin-top:11px;border-top:1px solid var(--border);padding-top:11px;}
 #resumen-precios p{color:var(--text2);font-size:.86rem;margin-bottom:3px;}
-#linea-descuento{color:var(--text3)!important;}
 .carrito-footer h3{margin:6px 0 11px;font-size:.98rem;}
 #finalizar-compra{width:100%;padding:12px;border:none;border-radius:11px;background:var(--accent-button);color:var(--bg);font-weight:bold;cursor:pointer;transition:.3s;margin-bottom:7px;}
 #finalizar-compra:hover{background:var(--accent-dark);}
@@ -164,12 +158,9 @@ nav.scrolled{backdrop-filter:blur(10px);box-shadow:0 5px 30px rgba(0, 0, 0, .5);
 .estrellas-input .estrella-inp:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
 .resena-form button{width:100%;padding:12px;border:none;border-radius:11px;background:var(--accent);color:var(--bg);font-weight:bold;font-size:.95rem;cursor:pointer;margin-bottom:9px;}
 .resena-nota{font-size:.78rem;color:var(--text3);text-align:center;}
-.resena-pend-item{background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:13px;margin-bottom:11px;}
-.resena-pend-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
-.resena-pend-item p{color:var(--text2);font-size:.86rem;font-style:italic;margin-bottom:10px;}
-.resena-pend-btns{display:flex;gap:7px;}
-.btn-aprobar,.btn-rechazar{flex:1;padding:8px;border:none;border-radius:9px;font-weight:bold;cursor:pointer;transition:.3s;}
-.btn-aprobar{background:var(--accent);color:var(--bg);}.btn-rechazar{background:var(--danger);color:var(--text);}
+.testimonio .resena-propia{display:inline-block;margin-top:8px;color:var(--accent);font-size:.78rem;font-weight:700;}
+.resena-eliminar{display:block;margin-top:12px;padding:5px 10px;border:1px solid var(--danger);border-radius:8px;background:transparent;color:var(--danger);font-size:.78rem;cursor:pointer;}
+.resena-eliminar:hover{background:var(--danger);color:var(--bg);}
 /* NOSOTROS */
 .nosotros{padding:75px 35px;background:var(--bg2);border-top:1px solid var(--border);}
 .nosotros-contenido{max-width:780px;margin:0 auto;}
@@ -299,10 +290,6 @@ nav.scrolled{backdrop-filter:blur(10px);box-shadow:0 5px 30px rgba(0, 0, 0, .5);
 .admin-prod-btns{display:flex;gap:4px;}
 .admin-prod-btns button{width:28px;height:28px;border:none;border-radius:7px;cursor:pointer;font-size:.82rem;background:var(--bg2);border:1px solid var(--border);transition:.2s;}
 .admin-prod-btns button:hover{background:var(--accent);color:var(--bg);}
-.cupon-item{display:flex;align-items:center;gap:9px;padding:9px;background:var(--bg3);border-radius:9px;margin-bottom:6px;border:1px solid var(--border);}
-.cupon-item strong{flex:1;color:var(--accent);}
-.cupon-item span{color:var(--text2);font-size:.85rem;}
-.cupon-item button{width:26px;height:26px;border:none;border-radius:6px;background:none;color:var(--text3);cursor:pointer;}
 /* MODAL EDITAR */
 .editar-modal{position:fixed;inset:0;background:rgba(0, 0, 0, .88);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:9500;opacity:0;pointer-events:none;transition:opacity .3s;}
 .editar-modal.activo{opacity:1;pointer-events:all;}
@@ -678,19 +665,6 @@ nav.scrolled{backdrop-filter:blur(10px);box-shadow:0 5px 30px rgba(0, 0, 0, .5);
 /* Botón WhatsApp rápido en card */
 .btn-wsp-rapido{padding:8px 10px;border:1px solid var(--accent);border-radius:10px;background:transparent;color:var(--accent-button);cursor:pointer;font-size:.74rem;transition:.3s;white-space:nowrap;}
 .btn-wsp-rapido:hover{background:var(--accent-button);color:var(--text);}
-
-/* POPUP SALIDA */
-.exit-popup{position:fixed;inset:0;background:rgba(0, 0, 0, .88);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:99990;opacity:0;pointer-events:none;transition:opacity .4s;}
-.exit-popup.activo{opacity:1;pointer-events:all;}
-.exit-contenido{background:var(--bg2);border:2px solid var(--accent);border-radius:24px;padding:40px 35px;max-width:420px;width:90%;text-align:center;position:relative;animation:aparecer .4s ease;box-shadow:0 0 60px rgba(0, 254, 136, .2);}
-.exit-cerrar{position:absolute;top:13px;right:17px;background:var(--bg3);border:1px solid var(--border);color:var(--text);width:32px;height:32px;border-radius:50%;font-size:.86rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
-.exit-icono{font-size:3.5rem;margin-bottom:13px;}
-.exit-contenido h2{font-size:1.5rem;margin-bottom:10px;}
-.exit-contenido>p{color:var(--text2);line-height:1.6;margin-bottom:18px;font-size:.92rem;}
-.exit-cupon{background:var(--bg3);border:2px dashed var(--accent);color:var(--accent);font-size:1.5rem;font-weight:bold;letter-spacing:4px;padding:12px 20px;border-radius:12px;margin:0 auto 18px;width:fit-content;}
-.exit-btn{width:100%;padding:14px;border:none;border-radius:12px;background:var(--accent);color:var(--bg);font-weight:bold;font-size:1rem;cursor:pointer;transition:.3s;margin-bottom:10px;}
-.exit-btn:hover{opacity:.9;}
-.exit-nota{font-size:.78rem;color:var(--text3);}
 
 /* Vendidos en detalle */
 .vendidos-det{color:var(--text2);border:1px solid var(--danger);background:rgba(0, 254, 136, .1);}
@@ -2143,7 +2117,6 @@ body.vista-seccion[data-vista="admin-panel"]{background:#F4F7F5;}
 #admin-panel .atab.activo .admin-tab-icon{border-color:rgba(255,255,255,.55);color:#fff;}
 
 /* Ajustes de legibilidad */
-#admin-panel .btn-rechazar{color:#fff;}
 #admin-panel .preview-portada-btn{color:#fff;}
 #admin-panel .admin-logo{background:#0B0B0B;border-radius:14px;}
 
@@ -2699,7 +2672,6 @@ body.visitante .carrito-icono,
 body.visitante #btn-favoritos-nav,
 body.visitante #ver-favoritos-btn,
 body.visitante #comparar-barra,
-body.visitante #exit-popup,
 body.visitante #favoritos-modal{display:none!important;}
 body.visitante #carrito-panel{display:none!important;}
 body.visitante .btn-fav-card,

@@ -80,15 +80,6 @@
         <span id="cerrar-carrito">✕</span>
       </div>
       <div id="items-carrito"></div>
-      <div class="cupon-box">
-        <input type="text" id="cupon-input" placeholder="Código de cupón..." />
-        <button id="aplicar-cupon">Aplicar</button>
-      </div>
-      <div
-        id="descuento-aviso"
-        class="descuento-aviso"
-        style="display: none"
-      ></div>
       <div class="carrito-footer">
         <div class="envio-barra" id="envio-barra">
           <div class="envio-barra-inner">
@@ -101,9 +92,6 @@
         </div>
         <div id="resumen-precios">
           <p>Subtotal: <span id="subtotal">0</span> Bs</p>
-          <p id="linea-descuento" style="display: none">
-            Descuento: -<span id="descuento-monto">0</span> Bs
-          </p>
           <h3>Total: <span id="total">0</span> Bs</h3>
         </div>
         <button id="finalizar-compra">Finalizar Pedido 💳</button>
@@ -359,7 +347,6 @@
       <div class="resenas-grid" id="resenas-grid"></div>
       <div class="resena-form reveal">
         <h3>¿Ya compraste con nosotros? Deja tu reseña</h3>
-        <input type="text" id="resena-nombre" placeholder="Tu nombre" />
         <input type="text" id="resena-ciudad" placeholder="Tu ciudad" />
         <div
           class="estrellas-input"
@@ -377,9 +364,10 @@
           id="resena-texto"
           placeholder="Cuéntanos tu experiencia..."
           rows="3"
+          maxlength="400"
         ></textarea>
         <button id="enviar-resena">Enviar Reseña</button>
-        <p class="resena-nota">Tu reseña será revisada antes de publicarse.</p>
+        <p class="resena-nota">Debes iniciar sesión para dejar tu reseña. Se publicará al instante.</p>
       </div>
     </section>
 
@@ -722,7 +710,6 @@
       </header>
       <div class="admin-workspace">
         <aside class="admin-sidebar">
-          <p class="admin-menu-titulo">MÓDULOS</p>
           <div class="admin-module-groups">
             <div class="admin-module-group">
               <button type="button" class="admin-module-button" data-admin-module="usuarios" data-default-tab="equipo" aria-controls="admin-subtabs-usuarios">
@@ -744,15 +731,7 @@
                 <span class="admin-tab-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></span><span class="admin-tab-text"><strong>Reportes</strong></span>
               </button>
             </div>
-            <p class="admin-menu-seccion" data-admin-complements-title>COMPLEMENTOS</p>
-            <div class="admin-module-group" data-admin-complements>
-              <button type="button" class="admin-module-button" data-admin-module="cupones" data-default-tab="cupones" aria-controls="tab-cupones">
-                <span class="admin-tab-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3H4a1 1 0 0 0-1 1v5.59A2 2 0 0 0 3.59 11l9.58 9.59a2 2 0 0 0 2.83 0l4.59-4.59a2 2 0 0 0 0-2.83z"/><path d="M7 7h.01"/></svg></span><span class="admin-tab-text"><strong>Cupones</strong></span>
-              </button>
-              <button type="button" class="admin-module-button" data-admin-module="resenas-admin" data-default-tab="resenas-admin" aria-controls="tab-resenas-admin">
-                <span class="admin-tab-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="admin-tab-text"><strong>Reseñas</strong></span>
-              </button>
-            </div>
+
           </div>
           <button
             type="button"
@@ -793,12 +772,6 @@
           </div>
           <div class="admin-module-tabs" data-admin-module-tabs="reportes" role="tablist" aria-label="Pestañas de Reportes" hidden>
             <button type="button" class="atab" id="admin-tab-reportes" role="tab" aria-selected="false" aria-controls="tab-reportes" data-tab="reportes" data-roles="admin"><span class="admin-tab-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></span><span class="admin-tab-text"><strong>Reportes</strong></span></button>
-          </div>
-          <div class="admin-module-tabs" data-admin-module-tabs="cupones" role="tablist" aria-label="Pestañas de Cupones" hidden>
-            <button type="button" class="atab" id="admin-tab-cupones" role="tab" aria-selected="false" aria-controls="tab-cupones" data-tab="cupones" data-roles="admin"><span class="admin-tab-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3H4a1 1 0 0 0-1 1v5.59A2 2 0 0 0 3.59 11l9.58 9.59a2 2 0 0 0 2.83 0l4.59-4.59a2 2 0 0 0 0-2.83z"/><path d="M7 7h.01"/></svg></span><span class="admin-tab-text"><strong>Cupones</strong></span></button>
-          </div>
-          <div class="admin-module-tabs" data-admin-module-tabs="resenas-admin" role="tablist" aria-label="Pestañas de Reseñas" hidden>
-            <button type="button" class="atab" id="admin-tab-resenas-admin" role="tab" aria-selected="false" aria-controls="tab-resenas-admin" data-tab="resenas-admin" data-roles="admin"><span class="admin-tab-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="admin-tab-text"><strong>Reseñas</strong></span></button>
           </div>
           <div
             class="admin-tab-content"
@@ -1361,43 +1334,6 @@
           </div>
           <div
             class="admin-tab-content"
-            id="tab-cupones"
-            role="tabpanel"
-            aria-labelledby="admin-tab-cupones"
-            tabindex="0"
-          >
-            <div class="admin-panel-intro">
-              <h3>Cupones de descuento</h3>
-              <p>Crea códigos promocionales para tus clientes.</p>
-            </div>
-            <input
-              type="text"
-              id="cupon-codigo"
-              placeholder="Código (ej: PREMIER10)"
-            />
-            <input
-              type="number"
-              id="cupon-descuento"
-              placeholder="% de descuento"
-            />
-            <button onclick="crearCupon()">🎟 Crear Cupón</button>
-            <div id="lista-cupones"></div>
-          </div>
-          <div
-            class="admin-tab-content"
-            id="tab-resenas-admin"
-            role="tabpanel"
-            aria-labelledby="admin-tab-resenas-admin"
-            tabindex="0"
-          >
-            <div class="admin-panel-intro">
-              <h3>Reseñas pendientes</h3>
-              <p>Modera las opiniones antes de mostrarlas en la tienda.</p>
-            </div>
-            <div id="resenas-pendientes"></div>
-          </div>
-          <div
-            class="admin-tab-content"
             id="tab-proveedores"
             role="tabpanel"
             aria-labelledby="admin-tab-proveedores"
@@ -1901,22 +1837,6 @@
         >
           💬 Consultar por WhatsApp
         </button>
-      </div>
-    </div>
-
-    <!-- POPUP SALIDA -->
-    <div class="exit-popup" id="exit-popup">
-      <div class="exit-contenido">
-        <button class="exit-cerrar" id="exit-cerrar">✕</button>
-        <div class="exit-icono">🎁</div>
-        <h2>¡Espera! Tenemos una oferta para ti</h2>
-        <p>
-          Antes de irte, usa este cupón y obtén
-          <strong>10% de descuento</strong> en tu primer pedido
-        </p>
-        <div class="exit-cupon">PREMIER10</div>
-        <button class="exit-btn" id="exit-btn">Ver ofertas ahora</button>
-        <p class="exit-nota">Válido por tiempo limitado</p>
       </div>
     </div>
 
