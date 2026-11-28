@@ -3,7 +3,33 @@
 ============================================= */
 const $  = id => document.getElementById(id);
 const $$ = s  => document.querySelectorAll(s);
+const svgIco = (trazos, relleno = "none") =>
+  `<svg class="ico" viewBox="0 0 24 24" fill="${relleno}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${trazos}</svg>`;
 
+const P_CORAZON = '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>';
+
+const ICONOS = {
+  corazon: svgIco(P_CORAZON),
+  corazonLleno: svgIco(P_CORAZON, "currentColor"),
+  cerrar: svgIco('<path d="M18 6 6 18M6 6l12 12"/>'),
+  izq: svgIco('<path d="m15 18-6-6 6-6"/>'),
+  der: svgIco('<path d="m9 18 6-6-6-6"/>'),
+  arriba: svgIco('<path d="m18 15-6-6-6 6"/>'),
+  recargar: svgIco('<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>'),
+  ojo: svgIco('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>'),
+  alerta: svgIco('<path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0ZM12 9v4M12 17h.01"/>'),
+  reloj: svgIco('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  camion: svgIco('<path d="M10 17h4V5H2v12h3M14 9h4l4 4v4h-3"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="17.5" r="2.5"/>'),
+  lista: svgIco('<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14H4V6a2 2 0 0 1 2-2h2M8 11h8M8 15h8"/>'),
+  comparar: svgIco('<path d="m16 16 3-8 3 8a5 5 0 0 1-6 0ZM2 16l3-8 3 8a5 5 0 0 1-6 0ZM7 21h10M12 3v18M3 7h2c2.8 0 4.3-1.3 7-4 2.7 2.7 4.2 4 7 4h2"/>'),
+  carrito: svgIco('<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>'),
+  basura: svgIco('<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'),
+  estrella: svgIco('<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>'),
+  imagen: svgIco('<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>'),
+  whatsapp: svgIco('<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.2A8.4 8.4 0 1 1 21 11.5Z"/>'),
+  objetivo: svgIco('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/>'),
+  buzon: svgIco('<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1Z"/>')
+};
 let adminLogueado = false;
 let rolActual = "cliente";
 let proveedoresCompra = [];
@@ -782,7 +808,7 @@ function renderPreviewImagenes() {
         div.className = "preview-img-item" + (i === portadaIndex ? " preview-img-portada" : "");
         div.innerHTML = `
             <img src="${img.url}" alt="preview">
-            ${i === portadaIndex ? '<span class="preview-portada-badge">⭐ Portada</span>' : '<button class="preview-portada-btn">Hacer portada</button>'}
+            ${i === portadaIndex ? '<span class="preview-portada-badge">${ICONOS.estrella} Portada</span>' : '<button class="preview-portada-btn">Hacer portada</button>'}
         `;
         if (i !== portadaIndex) {
             div.querySelector(".preview-portada-btn").addEventListener("click", () => {
@@ -1965,13 +1991,13 @@ function crearCard(producto,cont){
     card.innerHTML=`
         <div class="slider">
             <img src="${producto.imagenes[0]}" class="slider-img">
-            <button class="prev">❮</button><button class="next">❯</button>
+            <button class="prev" aria-label="Anterior">${ICONOS.izq}</button><button class="next" aria-label="Siguiente">${ICONOS.der}</button>
             <div class="badges-slider">
                 ${producto.esOferta?'<span class="badge-oferta">OFERTA</span>':""}
                 ${producto.agotado?'<span class="badge-agotado">AGOTADO</span>':""}
                 <span class="badge-cat" style="background:${badgeColor[producto.categoria]||'#333333'}">${producto.categoria.toUpperCase()}</span>
             </div>
-            <button class="btn-fav-card ${isFav?'fav-activo':''}" data-id="${producto.id}" aria-label="${isFav?'Quitar de favoritos':'Agregar a favoritos'}">${isFav?'♥':'♡'}</button>
+            <button class="btn-fav-card ${isFav?'fav-activo':''}" data-id="${producto.id}" aria-label="${isFav?'Quitar de favoritos':'Agregar a favoritos'}">${isFav?ICONOS.corazonLleno:ICONOS.corazon}</button>
         </div>
         <div class="miniaturas">${thumbsHTML}</div>
         <div class="info">
@@ -1985,7 +2011,7 @@ function crearCard(producto,cont){
                 <button type="button" class="inicia-sesion-compra">Inicia sesión para comprar</button>
                 <div class="card-extra-btns">
                     <button class="btn-wsp-rapido" data-nombre="${producto.nombre}" data-precio="${producto.precio}">Consultar</button>
-                    <button class="btn-comparar-card ${isComp?'comp-activo':''}" data-id="${producto.id}">⚖️ ${isComp?'Quitando...':'Comparar'}</button>
+                    <button class="btn-comparar-card ${isComp?'comp-activo':''}" data-id="${producto.id}">${ICONOS.comparar} ${isComp?'Quitar':'Comparar'}</button>
                 </div>
             </div>
         </div>`;
@@ -2007,7 +2033,7 @@ function crearCard(producto,cont){
         e.stopPropagation();toggleFavorito(producto.id);
         const btn=card.querySelector(".btn-fav-card");
         const now=favoritos.includes(producto.id);
-        btn.textContent=now?"♥":"♡";btn.classList.toggle("fav-activo",now);
+        btn.innerHTML=now?ICONOS.corazonLleno:ICONOS.corazon;btn.classList.toggle("fav-activo",now);
     });
 
     // AGREGAR — abre modal de talla
@@ -2063,7 +2089,7 @@ function abrirTallaSelector(producto){
 
     // Visores
     const vEl = $("talla-sel-visores");
-    if(vEl){ const v=Math.floor(Math.random()*8)+2; vEl.innerHTML=`<span style="display:inline-block;background:rgba(192, 192, 192, .1);border:1px solid rgba(192, 192, 192, .3);color:var(--accent);padding:2px 9px;border-radius:18px;font-size:.72rem;margin-top:4px;">👁 ${v} personas viendo</span>`; }
+    if(vEl){ const v=Math.floor(Math.random()*8)+2; vEl.innerHTML=`<span style="display:inline-block;background:rgba(192, 192, 192, .1);border:1px solid rgba(192, 192, 192, .3);color:var(--accent);padding:2px 9px;border-radius:18px;font-size:.72rem;margin-top:4px;">${ICONOS.ojo} ${v} personas viendo</span>`; }
 
     // ---- TALLAS ----
     const ta = (producto.tallas||"").split(",").map(s=>s.trim()).filter(Boolean);
@@ -2133,8 +2159,8 @@ function abrirTallaSelector(producto){
 
     // ---- STOCK ----
     const sn = parseInt(producto.stock); const sa = $("talla-sel-stock");
-    if(producto.agotado){ sa.style.display="block"; sa.textContent="❌ Producto agotado"; }
-    else if(producto.stock && sn<=4){ sa.style.display="block"; sa.textContent=`⚠️ ¡Solo quedan ${sn} unidades!`; }
+    if(producto.agotado){ sa.style.display="block"; sa.textContent="Producto agotado"; }
+    else if(producto.stock && sn<=4){ sa.style.display="block"; sa.innerHTML=`${ICONOS.alerta} ¡Solo quedan ${sn} unidades!`; }
     else sa.style.display = "none";
 
     // ---- VALIDAR ----
@@ -2173,7 +2199,7 @@ function abrirTallaSelector(producto){
             let subtotal=0; carrito.forEach(i=>subtotal+=+i.precio*i.cantidad);
             $("total-pago").textContent = subtotal;
             const pr=$("pago-resumen");
-            pr.innerHTML=`<h4>📋 Tu pedido:</h4>`+carrito.map(item=>`
+            pr.innerHTML=`<h4>${ICONOS.lista} Tu pedido:</h4>`+carrito.map(item=>`
                 <div class="pago-item">
                     <span>${item.nombre} x${item.cantidad}</span>
                     <div class="pago-item-detalle">
@@ -2241,7 +2267,7 @@ function actualizarCarrito(animar){
     carrito.forEach((item,i)=>{
         subtotal+=+item.precio*item.cantidad;cantTotal+=item.cantidad;
         const d=document.createElement("div");d.className="item-carrito";
-        d.innerHTML=`<div class="item-top"><h4>${item.nombre}</h4><button class="eliminar-item" data-index="${i}">✕</button></div>
+        d.innerHTML=`<div class="item-top"><h4>${item.nombre}</h4><button class="eliminar-item" data-index="${i}" aria-label="Quitar">${ICONOS.cerrar}</button></div>
             <p class="item-detalles">Talla: <strong>${item.talla}</strong>${item.dorsal&&item.dorsal!=="—"?" · Dorsal: <strong>"+item.dorsal+"</strong>":""}${item.color?" · Color: <strong>"+item.color+"</strong>":""}</p>
             <p class="item-precio">${item.precio} Bs c/u</p>
             <div class="cantidad-control"><button class="menos" data-index="${i}">−</button><span>${item.cantidad}</span><button class="mas" data-index="${i}">+</button></div>`;
@@ -2291,7 +2317,7 @@ $("finalizar-compra").addEventListener("click",async ()=>{
     $("total-pago").textContent=subtotal;
     // Resumen con tallas en modal pago
     const pr=$("pago-resumen");
-    pr.innerHTML=`<h4>📋 Resumen de tu pedido:</h4>`+carrito.map(item=>`
+    pr.innerHTML=`<h4>${ICONOS.lista} Resumen de tu pedido:</h4>`+carrito.map(item=>`
         <div class="pago-item">
             <span>${item.nombre} x${item.cantidad}</span>
             <div class="pago-item-detalle">
@@ -2355,7 +2381,7 @@ $("enviar-whatsapp").addEventListener("click",async ()=>{
         mostrarToast("⚠️ Elige cómo quieres recibir tu pedido");
         return;
     }
-    const etiquetasEnvio={lapaz:"🏙️ Entrega en La Paz",elalto:"🌆 Entrega en El Alto",nacional:"🇧🇴 Envío Nacional",delivery:"🛵 Delivery a domicilio"};
+    const etiquetasEnvio={lapaz:"Entrega en La Paz",elalto:"Entrega en El Alto",nacional:"Envío Nacional",delivery:"Delivery a domicilio"};
     const direccionDelivery=$("direccion-delivery")?$("direccion-delivery").value:"";
     let infoEnvio=etiquetasEnvio[tipoEnvioSeleccionado]||tipoEnvioSeleccionado;
     if(puntoEnvioSeleccionado) infoEnvio+=` — ${puntoEnvioSeleccionado}`;
@@ -2368,11 +2394,11 @@ $("enviar-whatsapp").addEventListener("click",async ()=>{
         subtotal+=+item.precio*item.cantidad;itemsG.push({...item});
     });
     const total=subtotal;
-    msg+=`%0A%0A🚚 *Envío/Entrega:* ${infoEnvio}`;
+    msg+=`%0A%0A*Envío/Entrega:* ${infoEnvio}`;
     const numRef=$("num-referencia")?$("num-referencia").value.trim():"";
-    msg+=`%0A%0A💰 *Total: ${total} Bs*`;
-    if(numRef) msg+=`%0A📋 Referencia de pago: *${numRef}*`;
-    msg+=`%0A%0A📸 *Adjunto mi comprobante de pago.*`;
+    msg+=`%0A%0A*Total: ${total} Bs*`;
+    if(numRef) msg+=`%0AReferencia de pago: *${numRef}*`;
+    msg+=`%0A%0A*Adjunto mi comprobante de pago.*`;
     const ventanaWhatsApp=window.open("about:blank","_blank");
     if(!ventanaWhatsApp){
         mostrarToast("Permite las ventanas emergentes para continuar con WhatsApp.");
@@ -2403,7 +2429,7 @@ $("enviar-whatsapp").addEventListener("click",async ()=>{
     ventanaWhatsApp.location.href=`https://wa.me/59171208827?text=${msg}`;
     $("conf-numero-pedido").textContent="#"+num;
     const res=$("conf-resumen");
-    res.innerHTML=itemsG.map(i=>`<p>• ${i.nombre} x${i.cantidad} — Talla: <strong>${i.talla}</strong>${i.color?" · "+i.color:""}</p>`).join("")+`<p class="conf-envio">🚚 ${infoEnvio}</p><p class="conf-total">Total: ${total} Bs</p>`;
+    res.innerHTML=itemsG.map(i=>`<p>• ${escaparHTML(i.nombre)} x${escaparHTML(i.cantidad)} — Talla: <strong>${escaparHTML(i.talla)}</strong>${i.color?" · "+escaparHTML(i.color):""}</p>`).join("")+`<p class="conf-envio">${ICONOS.camion} ${escaparHTML(infoEnvio)}</p><p class="conf-total">Total: ${total} Bs</p>`;
     $("pago-modal").style.display="none";$("confirmacion-modal").classList.add("activo");
     lanzarConfeti();
     // Limpiar referencia
@@ -2467,7 +2493,7 @@ async function verPedidosCliente(){
             const pedidos=snapshot.val();
             lista.innerHTML="";
             if(!pedidos){
-                lista.innerHTML=`<p class="sin-historial">Todavía no tienes pedidos registrados 📭</p>`;
+                lista.innerHTML=`<p class="sin-historial">Todavía no tienes pedidos registrados</p>`;
             }else{
                 Object.values(pedidos).sort((a,b)=>String(b.fechaISO||"").localeCompare(String(a.fechaISO||""))).forEach(p=>lista.appendChild(crearTarjetaPedido(p)));
             }
@@ -2495,7 +2521,7 @@ function renderFavoritos(){
     const lista=$("favoritos-lista");lista.innerHTML="";
     const favProds=productos.filter(p=>favoritos.includes(p.id));
     if(!favProds.length){lista.innerHTML=`<p class="sin-historial">No tienes favoritos aún.</p>`;return;}
-    favProds.forEach(p=>{const d=document.createElement("div");d.className="fav-item";d.innerHTML=`<img src="${p.imagenes[0]}" alt="${p.nombre}"><div class="fav-info"><strong>${p.nombre}</strong><span>${p.precio} Bs</span></div><div class="fav-btns"><button class="fav-ver" data-id="${p.id}">👁 Ver</button><button class="fav-quitar" data-id="${p.id}">🗑</button></div>`;lista.appendChild(d);});
+    favProds.forEach(p=>{const d=document.createElement("div");d.className="fav-item";d.innerHTML=`<img src="${p.imagenes[0]}" alt="${p.nombre}"><div class="fav-info"><strong>${p.nombre}</strong><span>${p.precio} Bs</span></div><div class="fav-btns"><button class="fav-ver" data-id="${p.id}">${ICONOS.ojo} Ver</button><button class="fav-quitar" data-id="${p.id}">${ICONOS.basura}</button></div>`;lista.appendChild(d);});
     $$(".fav-ver").forEach(b=>b.addEventListener("click",()=>{const p=productos.find(x=>x.id===+b.dataset.id);if(p){$("favoritos-modal").classList.remove("activo");abrirDetalle(p);}}));
     $$(".fav-quitar").forEach(b=>b.addEventListener("click",()=>{toggleFavorito(+b.dataset.id);renderFavoritos();renderProductos(productos);}));
 }
@@ -2561,12 +2587,12 @@ function abrirDetalle(producto){
 
     $("detalle-badges").innerHTML=`${producto.esOferta?'<span class="badge-oferta">OFERTA</span>':""}${producto.agotado?'<span class="badge-agotado">AGOTADO</span>':""}<span class="badge-cat" style="background:${badgeColor[producto.categoria]||'#333333'}">${producto.categoria.toUpperCase()}</span>`;
     $("detalle-nombre").textContent=producto.nombre;
-    $("detalle-visitas").innerHTML=(producto.visitas||0)>0?`<span class="visitas-badge">👁 ${producto.visitas} vistas hoy</span>`:"";
+    $("detalle-visitas").innerHTML=(producto.visitas||0)>0?`<span class="visitas-badge">${ICONOS.ojo} ${producto.visitas} vistas hoy</span>`:"";
     $("detalle-vendidos").innerHTML=producto.vendidos&&producto.vendidos>0?`<span class="vendidos-det">${producto.vendidos} vendidos</span>`:"";
     // Personas viendo en detalle
     const viendoDet=Math.floor(Math.random()*12)+3;
     const viendoEl=$("detalle-visitas");
-    if(viendoEl) viendoEl.innerHTML=`<span class="visitas-badge">👁 ${viendoDet} personas viendo esto</span>`;
+    if(viendoEl) viendoEl.innerHTML=`<span class="visitas-badge">${ICONOS.ojo} ${viendoDet} personas viendo esto</span>`;
     // Cuotas en detalle
     const cuotasDetEl=document.getElementById("detalle-cuotas");
     if(cuotasDetEl) cuotasDetEl.textContent=`o 3 cuotas de ${Math.ceil(+producto.precio/3)} Bs sin interés`;;
@@ -2579,7 +2605,7 @@ function abrirDetalle(producto){
     const cd=$("detalle-countdown");
     if(producto.esOferta&&producto.finOferta){
         cd.style.display="block";
-        const tick=()=>{const diff=new Date(producto.finOferta)-new Date();if(diff<=0){cd.textContent="⏰ Oferta finalizada";clearInterval(countdownInterval);return;}const h=String(Math.floor(diff/3600000)).padStart(2,"0");const m=String(Math.floor((diff%3600000)/60000)).padStart(2,"0");const s=String(Math.floor((diff%60000)/1000)).padStart(2,"0");cd.innerHTML=`⏰ Oferta termina en <strong>${h}:${m}:${s}</strong>`;};tick();countdownInterval=setInterval(tick,1000);
+        const tick=()=>{const diff=new Date(producto.finOferta)-new Date();if(diff<=0){cd.innerHTML=`${ICONOS.reloj} Oferta termina en`;clearInterval(countdownInterval);return;}const h=String(Math.floor(diff/3600000)).padStart(2,"0");const m=String(Math.floor((diff%3600000)/60000)).padStart(2,"0");const s=String(Math.floor((diff%60000)/1000)).padStart(2,"0");cd.innerHTML=`⏰ Oferta termina en <strong>${h}:${m}:${s}</strong>`;};tick();countdownInterval=setInterval(tick,1000);
     }else cd.style.display="none";
 
     $("detalle-descripcion").textContent=producto.descripcion||"Jersey de alta calidad. Contáctanos para más info.";
@@ -2604,11 +2630,11 @@ function abrirDetalle(producto){
 
     // Stock
     const sn=parseInt(producto.stock);const sa=$("detalle-stock-aviso");
-    if(producto.agotado){sa.style.display="block";sa.textContent="❌ Producto agotado";}
-    else if(producto.stock&&sn<=4){sa.style.display="block";sa.textContent=`⚠️ ¡Solo quedan ${sn}!`;}
+    if(producto.agotado){sa.style.display="block";sa.textContent="Producto agotado";}
+    else if(producto.stock&&sn<=4){sa.style.display="block";sa.innerHTML=`${ICONOS.alerta} ¡Solo quedan ${sn}!`;}
     else sa.style.display="none";
 
-    const ba=$("detalle-agregar");ba.disabled=producto.agotado;ba.textContent=producto.agotado?"Agotado":"Agregar al carrito";
+    const ba=$("detalle-agregar");ba.disabled=producto.agotado;ba.innerHTML=producto.agotado?"Agotado":`${ICONOS.carrito} Agregar al carrito`;
     ba.onclick=()=>{
         if(requiereSesionCompra()) return;
         if(!tallaS){mostrarToast("👆 Selecciona una talla");return;}
@@ -2618,8 +2644,8 @@ function abrirDetalle(producto){
     $("detalle-iniciar-sesion").onclick=requiereSesionCompra;
 
     const btnFav=$("detalle-fav");const isFavNow=favoritos.includes(producto.id);
-    btnFav.textContent=isFavNow?"♥":"♡";
-    btnFav.onclick=()=>{toggleFavorito(producto.id);btnFav.textContent=favoritos.includes(producto.id)?"♥":"♡";renderProductos(productos);};
+    btnFav.innerHTML=isFavNow?ICONOS.corazonLleno:ICONOS.corazon;
+    btnFav.onclick=()=>{toggleFavorito(producto.id);btnFav.innerHTML=favoritos.includes(producto.id)?ICONOS.corazonLleno:ICONOS.corazon;renderProductos(productos);};
 
     $("detalle-compartir").onclick=()=>{const txt=`${producto.nombre} — ${producto.precio} Bs\nFútbol Premier Bolivia`;navigator.share?navigator.share({title:producto.nombre,text:txt}):(navigator.clipboard.writeText(txt),mostrarToast("Enlace copiado"));};
 
@@ -3109,7 +3135,7 @@ function renderListaEncargosAdmin() {
                 </div>
                 <p class="encargo-admin-detalle">Talla: <strong>${escaparHTML(solicitud.talla || "—")}</strong> · Nombre: <strong>${escaparHTML(solicitud.nombrePersonalizado || "Sin personalizar")}</strong> · Dorsal: <strong>${escaparHTML(solicitud.dorsal || "—")}</strong><br>Detalles: ${escaparHTML(solicitud.notas || "Sin comentarios")}</p>
                 <p class="encargo-admin-meta">Cliente: ${cliente}<br>ID: ${escaparHTML(uid)}</p>
-                ${solicitud.fotoPath ? `<a class="encargo-admin-foto" href="#" data-foto-path="${escaparHTML(solicitud.fotoPath)}" target="_blank" rel="noopener noreferrer">🖼 Ver foto de referencia</a>` : '<p class="encargo-admin-meta">Si el cliente adjuntó una referencia, la envía directamente por WhatsApp.</p>'}
+                ${solicitud.fotoPath ? `<a class="encargo-admin-foto" href="#" data-foto-path="${escaparHTML(solicitud.fotoPath)}" target="_blank" rel="noopener noreferrer">${ICONOS.imagen} Ver foto de referencia</a>` : '<p class="encargo-admin-meta">Si el cliente adjuntó una referencia, la envía directamente por WhatsApp.</p>'}
                 <label>Estado de la solicitud
                     <select class="encargo-admin-estado">
                         ${estados.map(opcion => `<option value="${escaparHTML(opcion)}"${estadoActual === opcion ? " selected" : ""}>${escaparHTML(opcion)}</option>`).join("")}
@@ -3122,7 +3148,7 @@ function renderListaEncargosAdmin() {
     $("encargos-cargar-mas").hidden = visibles.length >= coincidencias.length;
     contenedor.querySelectorAll(".encargo-admin-foto").forEach(enlace => {
         enlace.href = enlace.dataset.fotoPath;
-        enlace.textContent = "🖼 Ver foto de referencia";
+        enlace.textContent = "${ICONOS.imagen} Ver foto de referencia";
     });
     contenedor.querySelectorAll(".encargo-admin-estado").forEach(select => {
         select.addEventListener("change", async () => {
@@ -4267,11 +4293,11 @@ function actualizarBarraEnvio(){
     const porcentaje=Math.min((subtotal/ENVIO_GRATIS_MIN)*100,100);
     prog.style.width=porcentaje+"%";
     if(subtotal>=ENVIO_GRATIS_MIN){
-        texto.innerHTML=`🎉 ¡Envío gratis desbloqueado!`;
+        texto.innerHTML=`${ICONOS.camion} ¡Envío gratis desbloqueado!`;
         prog.style.background="#c0c0c0";
     }else{
         const falta=ENVIO_GRATIS_MIN-subtotal;
-        texto.innerHTML=`Solo <strong>${falta} Bs</strong> más para envío gratis 🚚`;
+        texto.innerHTML=`Solo <strong>${falta} Bs</strong> más para envío gratis`;
         prog.style.background="var(--accent)";
     }
 }
