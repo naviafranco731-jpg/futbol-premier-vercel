@@ -406,7 +406,10 @@ function renderCuentaPerfil() {
         $("cuenta-modal").style.display = "none";
         abrirPanelAdministracion();
     });
-    $("cuenta-ver-pedidos").addEventListener("click", () => verPedidosCliente());
+    $("cuenta-ver-pedidos").addEventListener("click", () => {
+    cerrarCuentaModal();
+    verPedidosCliente();
+});
     $("cuenta-cerrar-sesion").addEventListener("click", async () => {
         try {
             await auth.signOut();
