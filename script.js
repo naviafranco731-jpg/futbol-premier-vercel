@@ -1949,10 +1949,73 @@ async function agregarProducto(){
     mostrarToast("✅ Jersey agregado");
 }
 
+async function prepararArchivoCloudinary(archivo){
+    const limiteBytes=1024*1024;
+    const objetivoBytes=950*1024;
+    if(archivo.size<=limiteBytes) return archivo;
+    if(!archivo.type.startsWith("image/")){
+        throw new Error("Cloudinary permite máximo 1 MB por archivo. Los videos deben ser menores a ese límite.");
+    }
+    if(!["image/jpeg","image/png","image/webp"].includes(archivo.type)){
+        throw new Error("Para fotos grandes usa JPG, PNG o WebP para poder comprimirlas automáticamente.");
+    }
+    if(typeof createImageBitmap!=="function"){
+        throw new Error("Este navegador no puede comprimir la foto. Guarda una versión JPG o WebP de menos de 1 MB.");
+    }
+
+    let bitmap;
+    try{
+        bitmap=await createImageBitmap(archivo);
+    }catch(error){
+        throw new Error("No se pudo leer la foto para comprimirla. Prueba con una imagen JPG, PNG o WebP.");
+    }
+
+    try{
+        mostrarToast("Optimizando foto grande...");
+        const canvas=document.createElement("canvas");
+        const contexto=canvas.getContext("2d");
+        if(!contexto) throw new Error("No se pudo preparar el compresor de imágenes.");
+
+        const formato=archivo.type==="image/png"?"image/webp":archivo.type;
+        const extension=formato==="image/webp"?"webp":"jpg";
+        const nombreBase=archivo.name.replace(/\.[^.]+$/,"")||"imagen";
+        const escala=Math.min(1,1920/Math.max(bitmap.width,bitmap.height));
+        let ancho=Math.max(1,Math.round(bitmap.width*escala));
+        let alto=Math.max(1,Math.round(bitmap.height*escala));
+
+        for(let reduccion=0;reduccion<5;reduccion++){
+            canvas.width=ancho;
+            canvas.height=alto;
+            contexto.drawImage(bitmap,0,0,ancho,alto);
+            for(const calidad of [0.86,0.76,0.66,0.56]){
+                const blob=await new Promise((resolve,reject)=>{
+                    canvas.toBlob(resultado=>{
+                        if(!resultado) reject(new Error("El navegador no pudo comprimir la foto."));
+                        else if(resultado.type!==formato) reject(new Error("El navegador no pudo generar la imagen comprimida."));
+                        else resolve(resultado);
+                    },formato,calidad);
+                });
+                if(blob.size<=objetivoBytes){
+                    return new File([blob],`${nombreBase}.${extension}`,{
+                        type:formato,
+                        lastModified:archivo.lastModified
+                    });
+                }
+            }
+            ancho=Math.max(1,Math.round(ancho*0.8));
+            alto=Math.max(1,Math.round(alto*0.8));
+        }
+        throw new Error("La foto sigue siendo demasiado pesada. Elige una imagen más pequeña.");
+    }finally{
+        if(typeof bitmap.close==="function") bitmap.close();
+    }
+}
+
 async function subirArchivoCloudinary(archivo){
-    const tipo=archivo.type.startsWith("video")?"video":"image";
+    const archivoSubida=await prepararArchivoCloudinary(archivo);
+    const tipo=archivoSubida.type.startsWith("video")?"video":"image";
     const formData=new FormData();
-    formData.append("file",archivo);
+    formData.append("file",archivoSubida);
     formData.append("upload_preset","futbol-premier");
     const respuesta=await fetch(`https://api.cloudinary.com/v1_1/dxcfq1mln/${tipo}/upload`,{
         method:"POST",
