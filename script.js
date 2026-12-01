@@ -1005,7 +1005,7 @@ buscador.addEventListener("input",()=>{
     renderProductos(found);
     const top5=found.slice(0,5);
     if(!top5.length){resultados.style.display="none";return;}
-    resultados.innerHTML=top5.map(p=>`<div class="res-item" data-id="${p.id}"><img src="${p.imagenes[0]}" alt="${p.nombre}"><div><p>${p.nombre}</p><span>${p.precio} Bs</span></div></div>`).join("");
+    resultados.innerHTML=top5.map(p=>`<div class="res-item" data-id="${p.id}"><img src="${p.imagenes[0]}" alt="${p.nombre}" loading="lazy" decoding="async"><div><p>${p.nombre}</p><span>${p.precio} Bs</span></div></div>`).join("");
     resultados.style.display="block";
     $$(".res-item").forEach(el=>el.addEventListener("click",()=>{const p=productos.find(x=>x.id===+el.dataset.id);if(p){abrirDetalle(p);resultados.style.display="none";buscador.value="";}}));
 });
@@ -1024,24 +1024,29 @@ function aplicarRango(){
     let min=+pMin.value, max=+pMax.value;
     if(min>max){[min,max]=[max,min];}
     rVal.textContent=`${min} – ${max} Bs`;
-    const activos=[...$$(".filtro-check:checked")].map(x=>x.value);
-    let lista=productos.filter(p=>+p.precio>=min&&+p.precio<=max);
-    if(activos.length) lista=lista.filter(p=>activos.includes(p.categoria));
-    renderProductos(lista);
+    aplicarFiltrosCatalogo();
 }
 pMin.addEventListener("input",aplicarRango);
 pMax.addEventListener("input",aplicarRango);
 
 /* =============================================   FILTROS / ORDENAR   */
-$("ordenar").addEventListener("change",()=>{
-    let lista=[...productos];const v=$("ordenar").value;
+function aplicarFiltrosCatalogo(){
+    const activos=[...$$(".filtro-check:checked")].map(x=>x.value);
+    const min=+pMin.value,max=+pMax.value;
+    let lista=productos.filter(p=>
+        (!activos.length||activos.includes(p.categoria))&&
+        +p.precio>=min&&+p.precio<=max
+    );
+    const v=$("ordenar").value;
     if(v==="menor") lista.sort((a,b)=>+a.precio - +b.precio);
     if(v==="mayor") lista.sort((a,b)=>+b.precio - +a.precio);
+    if(v==="recientes") lista.sort((a,b)=>(Number(b.id)||0)-(Number(a.id)||0));
     if(v==="oferta") lista=lista.filter(p=>p.esOferta);
     if(v==="vendidos") lista.sort((a,b)=>(+b.vendidos||0)-(+a.vendidos||0));
     if(v==="agotado") lista=lista.filter(p=>!p.agotado);
     renderProductos(lista);
-});
+}
+$("ordenar").addEventListener("change",aplicarFiltrosCatalogo);
 
 const bannerCats={
     clubes:{titulo:"⚽ Clubes",desc:"Los mejores jerseys de los equipos más grandes del mundo",color:"#7b7b7b"},
@@ -1058,10 +1063,7 @@ $$(".filtro-check").forEach(c=>c.addEventListener("change",()=>{
         bannerContent.innerHTML=`<h3>${cat.titulo}</h3><p>${cat.desc}</p>`;
         banner.style.borderColor=cat.color;banner.style.display="block";
     }else banner.style.display="none";
-    let lista=activos.length?productos.filter(p=>activos.includes(p.categoria)):productos;
-    const min=+pMin.value,max=+pMax.value;
-    lista=lista.filter(p=>+p.precio>=min&&+p.precio<=max);
-    renderProductos(lista);
+    aplicarFiltrosCatalogo();
 }));
 
 /* =============================================   ADMIN TABS   */
@@ -1884,10 +1886,14 @@ async function agregarProducto(){
             ordenSubida.unshift(port);
         }
         for(let i=0;i<ordenSubida.length;i++){
-            const fd=new FormData();fd.append("file",ordenSubida[i]);fd.append("upload_preset","futbol-premier");
-            const endpoint=ordenSubida[i].type.startsWith("video")?"https://api.cloudinary.com/v1_1/dxcfq1mln/video/upload":"https://api.cloudinary.com/v1_1/dxcfq1mln/image/upload";
-            try{const r=await fetch(endpoint,{method:"POST",body:fd});imagenes.push((await r.json()).secure_url);}
-            catch(e){alert("Error subiendo archivos");return;}
+            try{
+                imagenes.push(await subirArchivoCloudinary(ordenSubida[i]));
+            }catch(error){
+                const detalle=error instanceof Error?error.message:"Error inesperado";
+                alert(`No se pudo subir "${ordenSubida[i].name}": ${detalle}`);
+                console.error("Error al subir archivo a Cloudinary:",error);
+                return;
+            }
         }
     }
     if(!imagenes.length){alert("Agrega al menos una imagen o URL");return;}
@@ -1943,6 +1949,25 @@ async function agregarProducto(){
     mostrarToast("✅ Jersey agregado");
 }
 
+async function subirArchivoCloudinary(archivo){
+    const tipo=archivo.type.startsWith("video")?"video":"image";
+    const formData=new FormData();
+    formData.append("file",archivo);
+    formData.append("upload_preset","futbol-premier");
+    const respuesta=await fetch(`https://api.cloudinary.com/v1_1/dxcfq1mln/${tipo}/upload`,{
+        method:"POST",
+        body:formData
+    });
+    const resultado=await respuesta.json().catch(()=>null);
+    if(!respuesta.ok){
+        throw new Error(resultado?.error?.message||`Cloudinary respondió con HTTP ${respuesta.status}.`);
+    }
+    if(typeof resultado?.secure_url!=="string"||!resultado.secure_url){
+        throw new Error("Cloudinary no devolvió una URL segura para el archivo.");
+    }
+    return resultado.secure_url;
+}
+
 /* =============================================   RENDER   */
 function renderProductos(lista){
     marcarMasVendido();
@@ -1983,14 +2008,14 @@ function crearCard(producto,cont){
 
     const thumbsHTML=producto.imagenes.map((src,i)=>{
         const isVideo=src.includes("cloudinary")&&(src.endsWith(".mp4")||src.endsWith(".webm")||src.includes("/video/"));
-        return `<img src="${isVideo?src.replace(/\.(mp4|webm)/,'.jpg').replace('/video/','/image/'):src}" class="thumb ${i===0?'active':''}" data-index="${i}">`;
+        return `<img src="${isVideo?src.replace(/\.(mp4|webm)/,'.jpg').replace('/video/','/image/'):src}" class="thumb ${i===0?'active':''}" data-index="${i}" loading="lazy" decoding="async">`;
     }).join("");
 
     const card=document.createElement("div");
     card.className="card reveal"+(producto.esOferta?" card-oferta":"")+(producto.agotado?" card-agotado":"")+(isComp?" card-comparando":"");
     card.innerHTML=`
         <div class="slider">
-            <img src="${producto.imagenes[0]}" class="slider-img">
+            <img src="${producto.imagenes[0]}" class="slider-img" loading="lazy" decoding="async">
             <button class="prev" aria-label="Anterior">${ICONOS.izq}</button><button class="next" aria-label="Siguiente">${ICONOS.der}</button>
             <div class="badges-slider">
                 ${producto.esOferta?'<span class="badge-oferta">OFERTA</span>':""}
@@ -2583,7 +2608,7 @@ function abrirDetalle(producto){
 
     // Thumbs
     const dthumbs=$("detalle-thumbs");dthumbs.innerHTML="";
-    producto.imagenes.forEach((src,i)=>{const t=document.createElement("img");t.src=src;t.className="det-thumb"+(i===0?" det-thumb-activo":"");t.addEventListener("click",()=>{detIdx=i;ip.src=src;dthumbs.querySelectorAll(".det-thumb").forEach((x,j)=>x.classList.toggle("det-thumb-activo",j===i));});dthumbs.appendChild(t);});
+    producto.imagenes.forEach((src,i)=>{const t=document.createElement("img");t.loading="lazy";t.decoding="async";t.src=src;t.className="det-thumb"+(i===0?" det-thumb-activo":"");t.addEventListener("click",()=>{detIdx=i;ip.src=src;dthumbs.querySelectorAll(".det-thumb").forEach((x,j)=>x.classList.toggle("det-thumb-activo",j===i));});dthumbs.appendChild(t);});
 
     $("detalle-badges").innerHTML=`${producto.esOferta?'<span class="badge-oferta">OFERTA</span>':""}${producto.agotado?'<span class="badge-agotado">AGOTADO</span>':""}<span class="badge-cat" style="background:${badgeColor[producto.categoria]||'#333333'}">${producto.categoria.toUpperCase()}</span>`;
     $("detalle-nombre").textContent=producto.nombre;
@@ -2841,7 +2866,7 @@ function renderListaAdmin(){
                 </div>`
                 : "";
         return `<div class="admin-prod-item">
-            <img src="${escaparHTML(p.imagenes?.[0]||"img/logo.png")}" alt="${escaparHTML(p.nombre)}">
+            <img src="${escaparHTML(p.imagenes?.[0]||"img/logo.png")}" alt="${escaparHTML(p.nombre)}" loading="lazy" decoding="async">
             <div class="admin-prod-info">
                 <strong>${escaparHTML(p.nombre)}</strong>
                 <span>${escaparHTML(p.precio)} Bs · ${escaparHTML(p.vendidos||0)} vendidos</span>
